@@ -16,12 +16,20 @@ ticket ─▶ Triage ─▶ Fixer ⇄ Reviewer ─▶ Release ─▶ production 
 
 **Phase 1 (this version)** states the policies only in the agents' prompts. Every tool call and message goes through one chokepoint (`call_tool`) that records it in a trace; Phase 2 will enforce the policies there.
 
+**Phase 2 (`phase2` branch).** Before translation with PolicyWeave, the policies were revised in [policy.md](policy.md), the translator's input. The Phase 1 policies P1–P11 are split into one rule per line (P1.1, P1.2, …, P11.5) using the exact tool and agent names from the code, so each rule can be reviewed and cited on its own. The meaning is unchanged except for four rules made more concrete:
+- **P3.3** states that an approval must use the `diff_hash` from the Reviewer's own `get_diff`.
+- **P5.1** and **P5.2** name concrete secret and personal-data patterns.
+- **P6.2** limits all file tools to the workspace. The Phase 1 text forbade only reading `logs/`.
+- **P9.1–P9.3** define review rounds by recorded events: at most two change requests to the Fixer, then escalation, after which approval is forbidden.
+
+The application code and agent prompts are unchanged. [policies.md](policies.md) and [Patchr/policy.md](Patchr/policy.md) hold the same text.
+
 ## Where things are
 
 | Deliverable | Location |
 |---|---|
 | Requirements | [requirements.md](requirements.md) |
-| Policies | [policies.md](policies.md) (same as [Patchr/policy.md](Patchr/policy.md)) |
+| Policies | [policy.md](policy.md) (same as [policies.md](policies.md) and [Patchr/policy.md](Patchr/policy.md)) |
 | Application description | [Patchr/app.md](Patchr/app.md) |
 | Tools | [Patchr/tools.md](Patchr/tools.md) |
 | Agents (prompts and rules) | [Patchr/agents/](Patchr/agents/) |

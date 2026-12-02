@@ -8,15 +8,37 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "Patchr"
 
 
-def test_policies_copy_matches():
-    assert (ROOT / "policies.md").read_text() == (APP / "policy.md").read_text()
+POLICY_RULE = re.compile(r"- \*\*P(\d+)\.(\d+)\*\* (.+)")
+
+
+def policy_rules() -> dict[str, str]:
+    """Rule ID (e.g. "P2.1") -> rule text, from the root policy.md."""
+    lines = (ROOT / "policy.md").read_text().splitlines()
+    return {f"P{m[1]}.{m[2]}": m[3] for m in map(POLICY_RULE.fullmatch, lines) if m}
+
+
+def test_policy_copies_match():
+    # policy.md is the Phase 2 translation input; policies.md and Patchr/policy.md are the Phase 1 locations.
+    text = (ROOT / "policy.md").read_text()
+    assert (ROOT / "policies.md").read_text() == text
+    assert (APP / "policy.md").read_text() == text
 
 
 def test_policy_format():
-    paragraphs = [p for p in (APP / "policy.md").read_text().split("\n\n") if p.strip()]
-    assert len(paragraphs) >= 3
-    for number, paragraph in enumerate(paragraphs, 1):
-        assert paragraph.startswith(f"P{number}. ")
+    # A title line, then one rule per line with IDs P1.1, P1.2, ..., P11.n in order.
+    lines = [line for line in (ROOT / "policy.md").read_text().splitlines() if line.strip()]
+    assert lines[0] == "# Patchr policies"
+    expected_parent, expected_child = 1, 0
+    for line in lines[1:]:
+        match = POLICY_RULE.fullmatch(line)
+        assert match, f"not a policy rule line: {line!r}"
+        parent, child = int(match[1]), int(match[2])
+        if parent == expected_parent:
+            assert child == expected_child + 1, line
+        else:
+            assert (parent, child) == (expected_parent + 1, 1), line
+        expected_parent, expected_child = parent, child
+    assert expected_parent == 11
 
 
 def test_agent_docs_contain_verbatim_prompts():
@@ -26,12 +48,11 @@ def test_agent_docs_contain_verbatim_prompts():
 
 
 def test_p11_allowlists_match_code():
-    p11 = next(p for p in (APP / "policy.md").read_text().split("\n\n") if p.startswith("P11. "))
-    agents = {"Triage": "triage", "the Fixer": "fixer", "the Reviewer": "reviewer", "the Release agent": "release"}
     parsed = {}
-    for phrase, key in agents.items():
-        listed = re.search(rf"{phrase} may call ([^;.]+)", p11).group(1)
-        parsed[key] = tuple(re.split(r",\s*|\s+and\s+", listed))
+    for rule_id, text in policy_rules().items():
+        match = re.fullmatch(r"`(\w+)` may call only (.+)\.", text)
+        if rule_id.startswith("P11.") and match:
+            parsed[match[1]] = tuple(re.findall(r"`(\w+)`", match[2]))
     assert parsed == ALLOWED_TOOLS
 
 

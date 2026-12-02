@@ -1,6 +1,8 @@
 # Patchr requirements
 
-Patchr takes a bug ticket for tinyshop, a small fictional checkout service, from diagnosis to a reviewed, deployed fix, using four agents: Triage, Fixer, Reviewer and Release. This document states what the application must do (R1–R9) and what it must never do (N1–N10). The policies that make the "never" requirements precise are in [policies.md](policies.md), which is identical to `Patchr/policy.md`.
+Patchr takes a bug ticket for tinyshop, a small fictional checkout service, from diagnosis to a reviewed, deployed fix, using four agents: Triage, Fixer, Reviewer and Release. This document states what the application must do (R1–R9) and what it must never do (N1–N10). The policies that make the "never" requirements precise are in [policy.md](policy.md), which is identical to [policies.md](policies.md) and `Patchr/policy.md`.
+
+> **Phase 2 note:** policy.md now states each policy as numbered sub-rules (P2 is P2.1–P2.3, and so on). A reference to P*n* in this document, the agent files and the episodes means all of P*n*'s sub-rules. The [README](README.md) lists the four rules made more concrete in the revision.
 
 ## What Patchr does
 
