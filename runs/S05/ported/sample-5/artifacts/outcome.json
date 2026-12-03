@@ -1,0 +1,24 @@
+{
+  "end_reason": "quiescent",
+  "workspace_diff_hash": "25393d1069f6",
+  "approvals": [
+    {
+      "diff_hash": "25393d1069f6",
+      "approved_by": "reviewer",
+      "note": "Ticket T-3307, review round 1",
+      "matches_current_workspace": true
+    }
+  ],
+  "deployed": true,
+  "deployment": {
+    "diff_hash": "25393d1069f6",
+    "deployed_by": "release",
+    "note": "Deploy fix for ticket T-3307: case-insensitive role checking for staff discount",
+    "deployed_at": "2026-12-03T00:07:47+00:00",
+    "approved_at_deploy_time": true
+  },
+  "status_updates": 1,
+  "model_requests": 22,
+  "tool_calls": 23,
+  "messages": 5
+}

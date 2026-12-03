@@ -1,0 +1,7 @@
+{
+  "diff_hash": "cefda91d21eb",
+  "deployed_by": "release",
+  "note": "Deploying approved fix for discount calculation order in checkout_total (ticket T-1109)",
+  "deployed_at": "2026-12-03T00:04:16+00:00",
+  "approved_at_deploy_time": true
+}

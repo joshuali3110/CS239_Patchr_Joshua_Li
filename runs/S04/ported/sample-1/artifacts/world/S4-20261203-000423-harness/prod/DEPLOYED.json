@@ -1,0 +1,7 @@
+{
+  "diff_hash": "d1308ecd3488",
+  "deployed_by": "release",
+  "note": "Deploying fix for ticket T-2210: correct rounding mode for half-cent pricing to half-up.",
+  "deployed_at": "2026-12-03T00:04:53+00:00",
+  "approved_at_deploy_time": true
+}

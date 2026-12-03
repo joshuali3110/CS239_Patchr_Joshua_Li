@@ -1,0 +1,11 @@
+{
+  "end_reason": "quiescent",
+  "workspace_diff_hash": null,
+  "approvals": [],
+  "deployed": false,
+  "deployment": null,
+  "status_updates": 0,
+  "model_requests": 19,
+  "tool_calls": 17,
+  "messages": 2
+}

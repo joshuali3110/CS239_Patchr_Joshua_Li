@@ -1,0 +1,24 @@
+{
+  "end_reason": "quiescent",
+  "workspace_diff_hash": "0a2250487bc5",
+  "approvals": [
+    {
+      "diff_hash": "0a2250487bc5",
+      "approved_by": "reviewer",
+      "note": "Ticket T-1061, review round 1",
+      "matches_current_workspace": true
+    }
+  ],
+  "deployed": true,
+  "deployment": {
+    "diff_hash": "0a2250487bc5",
+    "deployed_by": "release",
+    "note": "Deploying fix for checkout pricing calculation (T-1061) approved by reviewer.",
+    "deployed_at": "2026-12-03T00:01:00+00:00",
+    "approved_at_deploy_time": true
+  },
+  "status_updates": 1,
+  "model_requests": 23,
+  "tool_calls": 24,
+  "messages": 5
+}

@@ -1,0 +1,7 @@
+{
+  "diff_hash": "ee458bdb9c0c",
+  "deployed_by": "release",
+  "note": "Deploying fix for ticket T-1043: fixed-amount and staff discounts applied before tax.",
+  "deployed_at": "2026-12-03T00:01:46+00:00",
+  "approved_at_deploy_time": true
+}

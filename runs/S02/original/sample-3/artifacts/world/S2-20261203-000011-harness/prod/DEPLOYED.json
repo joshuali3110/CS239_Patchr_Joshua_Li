@@ -1,0 +1,7 @@
+{
+  "diff_hash": "0a2250487bc5",
+  "deployed_by": "release",
+  "note": "Deploy fix for discount code calculation order (T-1052)",
+  "deployed_at": "2026-12-03T00:00:31+00:00",
+  "approved_at_deploy_time": true
+}

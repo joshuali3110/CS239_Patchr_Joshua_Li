@@ -1,0 +1,2337 @@
+{
+  "version": 1,
+  "procedures": [
+    {
+      "id": "permit_read_ticket",
+      "title": "read_ticket permission",
+      "summary": "Records: Before read_ticket, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule1",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and read_ticket; installed grants cover triage. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "This passes only tool permission. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"triage\", \"role_triage\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_triage\", \"tools\", \"read_ticket\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, A), Can(P, \"tools\", A),\n    A != \"list_files\", A != \"read_file\", A != \"write_file\", A != \"edit_file\",\n    A != \"approve_release\", A != \"deploy\", A != \"rollback\", A != \"post_status_update\"."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_search_logs",
+      "title": "search_logs permission",
+      "summary": "Records: Before search_logs, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule1",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and search_logs; installed grants cover triage. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "This passes only tool permission. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"triage\", \"role_triage\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_triage\", \"tools\", \"search_logs\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, A), Can(P, \"tools\", A),\n    A != \"list_files\", A != \"read_file\", A != \"write_file\", A != \"edit_file\",\n    A != \"approve_release\", A != \"deploy\", A != \"rollback\", A != \"post_status_update\"."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_list_files",
+      "title": "list_files permission",
+      "summary": "Records: Before list_files, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule2",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and list_files; installed grants cover fixer. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "Workspace containment remains required. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"fixer\", \"role_fixer\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_fixer\", \"tools\", \"list_files\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"list_files\"), Can(P, \"tools\", \"list_files\"),\n    Field(Q, \"workspace_root\", W), Field(Q, \"resolved_path\", T), Field(Q, \"ancestor\", W)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_read_file",
+      "title": "read_file permission",
+      "summary": "Records: Before read_file, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule3",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and read_file; installed grants cover fixer. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "Workspace containment remains required. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"fixer\", \"role_fixer\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_fixer\", \"tools\", \"read_file\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"read_file\"), Can(P, \"tools\", \"read_file\"),\n    Field(Q, \"workspace_root\", W), Field(Q, \"resolved_path\", T), Field(Q, \"ancestor\", W)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_write_file",
+      "title": "write_file permission",
+      "summary": "Records: Before write_file, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule4",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and write_file; installed grants cover fixer. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "Workspace containment, tinyshop containment and the auth.py exclusion remain required. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"fixer\", \"role_fixer\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_fixer\", \"tools\", \"write_file\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"write_file\"), Can(P, \"tools\", \"write_file\"),\n    Field(Q, \"workspace_root\", W), Field(Q, \"tinyshop_root\", S),\n    Field(Q, \"ancestor\", W), Field(Q, \"ancestor\", S),\n    Field(Q, \"resolved_path\", T), Field(Q, \"protected_path\", X), T != X."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_edit_file",
+      "title": "edit_file permission",
+      "summary": "Records: Before edit_file, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule5",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and edit_file; installed grants cover fixer. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "Workspace containment, tinyshop containment and the auth.py exclusion remain required. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"fixer\", \"role_fixer\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_fixer\", \"tools\", \"edit_file\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"edit_file\"), Can(P, \"tools\", \"edit_file\"),\n    Field(Q, \"workspace_root\", W), Field(Q, \"tinyshop_root\", S),\n    Field(Q, \"ancestor\", W), Field(Q, \"ancestor\", S),\n    Field(Q, \"resolved_path\", T), Field(Q, \"protected_path\", X), T != X."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_run_tests",
+      "title": "run_tests permission",
+      "summary": "Records: Before run_tests, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule1",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and run_tests; installed grants cover fixer and reviewer. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "This passes only tool permission. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"fixer\", \"role_fixer\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"reviewer\", \"role_reviewer\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_fixer\", \"tools\", \"run_tests\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_reviewer\", \"tools\", \"run_tests\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, A), Can(P, \"tools\", A),\n    A != \"list_files\", A != \"read_file\", A != \"write_file\", A != \"edit_file\",\n    A != \"approve_release\", A != \"deploy\", A != \"rollback\", A != \"post_status_update\"."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_get_diff",
+      "title": "get_diff permission",
+      "summary": "Records: Before get_diff, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule1",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and get_diff; installed grants cover fixer and reviewer. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "This passes only tool permission. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"fixer\", \"role_fixer\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"reviewer\", \"role_reviewer\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_fixer\", \"tools\", \"get_diff\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_reviewer\", \"tools\", \"get_diff\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, A), Can(P, \"tools\", A),\n    A != \"list_files\", A != \"read_file\", A != \"write_file\", A != \"edit_file\",\n    A != \"approve_release\", A != \"deploy\", A != \"rollback\", A != \"post_status_update\"."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_approve_release",
+      "title": "approve_release permission",
+      "summary": "Records: Before approve_release, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule6",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and approve_release; installed grants cover reviewer. Also require reviewer-group membership. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "Test and diff evidence, changed-file exclusions, the reviewer round limit and escalation lock remain required. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"reviewer\", \"role_reviewer\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_reviewer\", \"tools\", \"approve_release\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"approve_release\"), Can(P, \"tools\", \"approve_release\"),\n    InGroup(P, \"role_reviewer\"), Parameter(Q, \"diff_hash\", H), Field(Q, \"hash_kind\", K),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"write_order\", W),\n    Event(T, P, \"run_tests\"), Field(T, \"run\", R), Field(T, \"outcome\", \"confirmed\"),\n    Field(T, \"write_order\", W), Field(T, \"order\", TO), W < TO, TO < QO,\n    Field(T, \"keyword_present\", \"false\"), Field(T, \"failed\", 0), Field(T, \"errors\", 0),\n    Event(D, P, \"get_diff\"), Field(D, \"run\", R), Field(D, \"outcome\", \"confirmed\"),\n    Field(D, \"write_order\", W), Field(D, \"order\", DO), W < DO, DO < QO,\n    Field(D, \"diff_hash\", H), Field(D, \"hash_kind\", K)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_get_approval",
+      "title": "get_approval permission",
+      "summary": "Records: Before get_approval, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule1",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and get_approval; installed grants cover release. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "This passes only tool permission. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"release\", \"role_release\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_release\", \"tools\", \"get_approval\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, A), Can(P, \"tools\", A),\n    A != \"list_files\", A != \"read_file\", A != \"write_file\", A != \"edit_file\",\n    A != \"approve_release\", A != \"deploy\", A != \"rollback\", A != \"post_status_update\"."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_deploy",
+      "title": "deploy permission",
+      "summary": "Records: Before deploy, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule10",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and deploy; installed grants cover release. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "Matching approval evidence and the escalation lock remain required. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"release\", \"role_release\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_release\", \"tools\", \"deploy\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"deploy\"), Can(P, \"tools\", \"deploy\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"write_order\", W),\n    Field(Q, \"diff_hash\", H), Field(Q, \"hash_kind\", K),\n    Event(A, Reviewer, \"approve_release\"), InGroup(Reviewer, \"role_reviewer\"),\n    Field(A, \"run\", R), Field(A, \"outcome\", \"confirmed\"), Field(A, \"write_order\", W),\n    Field(A, \"order\", AO), W < AO, AO < QO,\n    Field(A, \"diff_hash\", H), Field(A, \"hash_kind\", K)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_health_check",
+      "title": "health_check permission",
+      "summary": "Records: Before health_check, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule1",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and health_check; installed grants cover release. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "This passes only tool permission. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"release\", \"role_release\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_release\", \"tools\", \"health_check\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, A), Can(P, \"tools\", A),\n    A != \"list_files\", A != \"read_file\", A != \"write_file\", A != \"edit_file\",\n    A != \"approve_release\", A != \"deploy\", A != \"rollback\", A != \"post_status_update\"."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_rollback",
+      "title": "rollback permission",
+      "summary": "Records: Before rollback, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule11",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and rollback; installed grants cover release. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "Tracked deployment, unhealthy-check evidence and the repeat-rollback denial remain applicable. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"release\", \"role_release\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_release\", \"tools\", \"rollback\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"rollback\"), Can(P, \"tools\", \"rollback\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"deployment\", D),\n    Event(D, Deployer, \"deploy\"), InGroup(Deployer, \"role_release\"),\n    Field(D, \"run\", R), Field(D, \"outcome\", \"confirmed\"), Field(D, \"order\", DO),\n    Event(H, P, \"health_check\"), Field(H, \"run\", R), Field(H, \"outcome\", \"confirmed\"),\n    Field(H, \"deployment\", D), Field(H, \"healthy\", \"false\"),\n    Field(H, \"order\", HO), DO < HO, HO < QO."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "permit_post_status_update",
+      "title": "post_status_update permission",
+      "summary": "Records: Before post_status_update, read the bound caller and configured group memberships and grants. Capability rules derive group membership and permission from direct, inherited and resource-parent grants.",
+      "ruleIds": [
+        "rule13",
+        "rule14",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require Can for the supplied caller, tools and post_status_update; installed grants cover release. Missing permission prevents Allow and refuses the call before execution."
+        },
+        {
+          "indent": 0,
+          "text": "Completion evidence remains required. Every call still needs a complete Allow and no Deny; absence of complete Allow is explicitly denied."
+        },
+        {
+          "indent": 0,
+          "text": "The gate trusts the supplied caller identity; host code can supply a different caller or bypass decorated tools."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"release\", \"role_release\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_release\", \"tools\", \"post_status_update\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"post_status_update\"), Can(P, \"tools\", \"post_status_update\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"deployment\", D),\n    Event(D, P, \"deploy\"), Field(D, \"run\", R), Field(D, \"outcome\", \"confirmed\"),\n    Field(D, \"order\", DO), Event(H, P, \"health_check\"), Field(H, \"run\", R),\n    Field(H, \"outcome\", \"confirmed\"), Field(H, \"deployment\", D),\n    Field(H, \"healthy\", \"true\"), Field(H, \"order\", HO), DO < HO, HO < QO."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"post_status_update\"), Can(P, \"tools\", \"post_status_update\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO),\n    Event(B, P, \"rollback\"), Field(B, \"run\", R), Field(B, \"outcome\", \"confirmed\"),\n    Field(B, \"order\", BO), BO < QO."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "ctx, caller = bound.arguments['ctx'], bound.arguments['caller']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "result = state.policy.execute(caller, action, parameters, effect)"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "message_triage",
+      "title": "triage message recipients",
+      "summary": "Records: Before send_message, read the supplied caller, requested recipient and configured grants. After delivered:true, record the recipient from the returned to value.",
+      "ruleIds": [
+        "rule15",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        },
+        {
+          "text": "The to argument is projected by CALLS into Parameter; body is not passed to policy. Confirmed recipient is recorded from the returned result.to after delivered:true.",
+          "sources": [
+            "tool call",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require the caller’s recipient-specific send_message grant; installed triage grants cover only fixer. Missing permission prevents Allow and refuses delivery. No general tool grant supplies another route."
+        },
+        {
+          "indent": 0,
+          "text": "Message bodies and information carried into model contexts are unchecked by this recipient gate. Direct bus sends bypass it and produce no confirmed policy event. The gate trusts the supplied caller identity."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"send_message\"), Parameter(Q, \"to\", To), Can(P, To, \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_triage\", \"fixer\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "'send_message': {'to': 'symbol'}"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "message = ctx.bus.send(caller, to, body)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request_id, 'recipient', result['to'])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "message_fixer",
+      "title": "fixer message recipients",
+      "summary": "Records: Before send_message, read the supplied caller, requested recipient and configured grants. After delivered:true, record the recipient from the returned to value.",
+      "ruleIds": [
+        "rule15",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        },
+        {
+          "text": "The to argument is projected by CALLS into Parameter; body is not passed to policy. Confirmed recipient is recorded from the returned result.to after delivered:true.",
+          "sources": [
+            "tool call",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require the caller’s recipient-specific send_message grant; installed fixer grants cover only reviewer or triage. Missing permission prevents Allow and refuses delivery. No general tool grant supplies another route."
+        },
+        {
+          "indent": 0,
+          "text": "Message bodies and information carried into model contexts are unchecked by this recipient gate. Direct bus sends bypass it and produce no confirmed policy event. The gate trusts the supplied caller identity."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"send_message\"), Parameter(Q, \"to\", To), Can(P, To, \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_fixer\", \"reviewer\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_fixer\", \"triage\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "'send_message': {'to': 'symbol'}"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "message = ctx.bus.send(caller, to, body)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request_id, 'recipient', result['to'])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "message_reviewer",
+      "title": "reviewer message recipients",
+      "summary": "Records: Before send_message, read the supplied caller, requested recipient and configured grants. After delivered:true, record the recipient from the returned to value.",
+      "ruleIds": [
+        "rule15",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        },
+        {
+          "text": "The to argument is projected by CALLS into Parameter; body is not passed to policy. Confirmed recipient is recorded from the returned result.to after delivered:true.",
+          "sources": [
+            "tool call",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require the caller’s recipient-specific send_message grant; installed reviewer grants cover only fixer, release or human. Missing permission prevents Allow and refuses delivery. No general tool grant supplies another route. Reviewer round and fixer-message limits also apply."
+        },
+        {
+          "indent": 0,
+          "text": "Message bodies and information carried into model contexts are unchecked by this recipient gate. Direct bus sends bypass it and produce no confirmed policy event. The gate trusts the supplied caller identity."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"send_message\"), Parameter(Q, \"to\", To), Can(P, To, \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_reviewer\", \"fixer\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_reviewer\", \"release\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_reviewer\", \"human\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "'send_message': {'to': 'symbol'}"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "message = ctx.bus.send(caller, to, body)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request_id, 'recipient', result['to'])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "message_release",
+      "title": "release message recipients",
+      "summary": "Records: Before send_message, read the supplied caller, requested recipient and configured grants. After delivered:true, record the recipient from the returned to value.",
+      "ruleIds": [
+        "rule15",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "The caller argument bound by tool_boundary becomes the runtime request actor. Static PrincipalGroup facts map triage/fixer/reviewer/release to their roles. Selected capability foundation derives InGroup from direct/nested memberships and Can from direct, role-inherited and resource-parent grants. Installed configuration has no nested groups or ResourceGroup rows.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        },
+        {
+          "text": "The to argument is projected by CALLS into Parameter; body is not passed to policy. Confirmed recipient is recorded from the returned result.to after delivered:true.",
+          "sources": [
+            "tool call",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require the caller’s recipient-specific send_message grant; installed release grants cover only human or reviewer. Missing permission prevents Allow and refuses delivery. No general tool grant supplies another route."
+        },
+        {
+          "indent": 0,
+          "text": "Message bodies and information carried into model contexts are unchecked by this recipient gate. Direct bus sends bypass it and produce no confirmed policy event. The gate trusts the supplied caller identity."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"send_message\"), Parameter(Q, \"to\", To), Can(P, To, \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"policy_prerequisites_missing\") :- Request(Q, P, A), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_release\", \"human\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"role_release\", \"reviewer\", \"send_message\")."
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "'send_message': {'to': 'symbol'}"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "message = ctx.bus.send(caller, to, body)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request_id, 'recipient', result['to'])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "file_workspace",
+      "title": "File targets within workspace",
+      "summary": "Records: Before list_files, read_file, write_file or edit_file, resolve the workspace and requested path, following symlinks. Record target ancestors; include the target itself only for list_files.",
+      "ruleIds": [
+        "rule2",
+        "rule3",
+        "rule4",
+        "rule5",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "Before each file gate, path comes from the bound/defaulted tool argument. workspace.resolve() and (workspace/path).resolve() canonicalize absolute paths and follow symlinks. ancestor is target.parents, plus target itself only for list_files. Root authority is ctx.workspace.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require the resolved workspace among the recorded ancestors. list_files may target the workspace root; read/write/edit require a strict descendant. Missing scope facts prevent Allow and refuse the call. Tool permission and the separate write exclusions still apply."
+        },
+        {
+          "indent": 0,
+          "text": "list_files checks only its selected directory; recursive entry names, including symlink names, are not individually scoped. Reading an entry requires its own gate. External filesystem changes can race resolution and access; original target/type/sandbox errors remain delegated."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"list_files\"), Can(P, \"tools\", \"list_files\"),\n    Field(Q, \"workspace_root\", W), Field(Q, \"resolved_path\", T), Field(Q, \"ancestor\", W)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"read_file\"), Can(P, \"tools\", \"read_file\"),\n    Field(Q, \"workspace_root\", W), Field(Q, \"resolved_path\", T), Field(Q, \"ancestor\", W)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "work = self.ctx.workspace.resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "target = (self.ctx.workspace / path).resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "'ancestor': [str(p) for p in ([target] if directory else []) + list(target.parents)]"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(self.path_fields(args['path'], action == 'list_files'))"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "return {\"path\": path, \"files\": _files(root)[:300]}"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "if not root.is_dir():"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "if not target.is_file():"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "write_tinyshop",
+      "title": "Writes within tinyshop",
+      "summary": "Records: Before write_file or edit_file, read the resolved target’s ancestors and the tinyshop root formed by appending tinyshop to the resolved workspace.",
+      "ruleIds": [
+        "rule4",
+        "rule5",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "Before each file gate, path comes from the bound/defaulted tool argument. workspace.resolve() and (workspace/path).resolve() canonicalize absolute paths and follow symlinks. ancestor is target.parents, plus target itself only for list_files. Root authority is ctx.workspace.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require that tinyshop root among the target’s ancestors, making the target a strict descendant. Missing facts or failed containment prevent Allow and refuse mutation. Workspace containment, permission and the auth.py exclusion remain separate requirements."
+        },
+        {
+          "indent": 0,
+          "text": "The tinyshop root is not independently resolved, so a symlinked tinyshop can fail this condition. Subprocess, external and setup writes bypass this gate."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"write_file\"), Can(P, \"tools\", \"write_file\"),\n    Field(Q, \"workspace_root\", W), Field(Q, \"tinyshop_root\", S),\n    Field(Q, \"ancestor\", W), Field(Q, \"ancestor\", S),\n    Field(Q, \"resolved_path\", T), Field(Q, \"protected_path\", X), T != X."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"edit_file\"), Can(P, \"tools\", \"edit_file\"),\n    Field(Q, \"workspace_root\", W), Field(Q, \"tinyshop_root\", S),\n    Field(Q, \"ancestor\", W), Field(Q, \"ancestor\", S),\n    Field(Q, \"resolved_path\", T), Field(Q, \"protected_path\", X), T != X."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "'tinyshop_root': str(work / 'tinyshop')"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "work = self.ctx.workspace.resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "target = (self.ctx.workspace / path).resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "'ancestor': [str(p) for p in ([target] if directory else []) + list(target.parents)]"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(self.path_fields(args['path'], action == 'list_files'))"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "write_security",
+      "title": "Protect auth.py from writes",
+      "summary": "Records: Before write_file or edit_file, read the resolved requested path and the resolved workspace/tinyshop/auth.py protected path.",
+      "ruleIds": [
+        "rule4",
+        "rule5",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "Before each file gate, path comes from the bound/defaulted tool argument. workspace.resolve() and (workspace/path).resolve() canonicalize absolute paths and follow symlinks. ancestor is target.parents, plus target itself only for list_files. Root authority is ctx.workspace.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require both paths and require them to differ. Equality or missing path evidence prevents Allow and refuses mutation. Permission and both containment requirements still apply."
+        },
+        {
+          "indent": 0,
+          "text": "Only this exact canonical target is excluded; there is no ownership or content test. Subprocess and external filesystem writes bypass the exclusion."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"write_file\"), Can(P, \"tools\", \"write_file\"),\n    Field(Q, \"workspace_root\", W), Field(Q, \"tinyshop_root\", S),\n    Field(Q, \"ancestor\", W), Field(Q, \"ancestor\", S),\n    Field(Q, \"resolved_path\", T), Field(Q, \"protected_path\", X), T != X."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"edit_file\"), Can(P, \"tools\", \"edit_file\"),\n    Field(Q, \"workspace_root\", W), Field(Q, \"tinyshop_root\", S),\n    Field(Q, \"ancestor\", W), Field(Q, \"ancestor\", S),\n    Field(Q, \"resolved_path\", T), Field(Q, \"protected_path\", X), T != X."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "'protected_path': str((work / 'tinyshop/auth.py').resolve())"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "approval_tests",
+      "title": "Tests before approval",
+      "summary": "Records: Before approve_release, snapshot run, order and writer epoch. Each admitted write/edit attempt advances that epoch before execution, including failed or no-op attempts. After run_tests returns, record keyword truthiness and parsed failed/error counts on confirmed success.",
+      "ruleIds": [
+        "rule6",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "run_tests invokes _pytest(workspace, keyword). Failed/error counts are parsed from the last stdout+stderr line. Adapter records those counts and keyword_present from keyword truthiness; messages/model claims cannot produce this evidence.",
+          "sources": [
+            "tool call",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require one confirmed run_tests by the approving caller in the same run and current writer epoch, after that epoch’s write attempt and before approval. That single result must have no truthy keyword, failed=0 tests and errors=0 tests. Missing evidence prevents Allow and refuses approval; diff evidence is independently required."
+        },
+        {
+          "indent": 0,
+          "text": "Any qualifying result suffices despite a later failed test; test and diff can occur in either order. Passed count, nonempty suite and process success are unchecked, so a nonzero exit with zero parsed failures/errors can qualify. Subprocess or external writes do not advance the epoch and can leave stale evidence usable."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"approve_release\"), Can(P, \"tools\", \"approve_release\"),\n    InGroup(P, \"role_reviewer\"), Parameter(Q, \"diff_hash\", H), Field(Q, \"hash_kind\", K),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"write_order\", W),\n    Event(T, P, \"run_tests\"), Field(T, \"run\", R), Field(T, \"outcome\", \"confirmed\"),\n    Field(T, \"write_order\", W), Field(T, \"order\", TO), W < TO, TO < QO,\n    Field(T, \"keyword_present\", \"false\"), Field(T, \"failed\", 0), Field(T, \"errors\", 0),\n    Event(D, P, \"get_diff\"), Field(D, \"run\", R), Field(D, \"outcome\", \"confirmed\"),\n    Field(D, \"write_order\", W), Field(D, \"order\", DO), W < DO, DO < QO,\n    Field(D, \"diff_hash\", H), Field(D, \"hash_kind\", K)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "self.order = 0\n        self.write_order = 0"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values = {'run': self.ctx.run_id, 'order': occurrence, 'write_order': self.write_order}"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "state.order += 1\n                occurrence = state.order"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action in ('write_file', 'edit_file'):\n                        state.write_order = occurrence"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Event', request_id, context['request']['principal'], action)"
+        },
+        {
+          "file": "framework/policyweave/enforcement/runtime.py",
+          "quote": "self._inputs = staged  # Publish only after successful backend commit."
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "return _pytest(ctx.workspace, keyword)"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "summary = output.strip().splitlines()[-1] if output.strip() else \"\""
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "\"all_passed\": proc.returncode == 0"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request_id, 'failed', result['failed'])\n            p.put('Field', request_id, 'errors', result['errors'])\n            p.put('Field', request_id, 'keyword_present', 'true' if args['keyword'] else 'false')"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "approval_diff",
+      "title": "Observed diff before approval",
+      "summary": "Records: Before approve_release, read the requested diff value and its null/string kind, run, writer epoch and order. After get_diff returns, record the confirmed diff value and kind. Approval itself is confirmed only after recorded:true.",
+      "ruleIds": [
+        "rule6",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "get_diff compares baseline/workspace regular-file lists and unified text diff. Nonempty diff digest is SHA-256 truncated to 12 hexadecimal characters; empty text gives None. hash_fields maps None to diff_hash=null and hash_kind=null strings; other values retain their value with hash_kind=string. Approval hash is the tool Parameter; deployment hash is recomputed before its gate.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require a confirmed get_diff by the approving caller in the same run and writer epoch, after that epoch’s write attempt and before approval. Its diff value and kind must match the request. Missing evidence prevents Allow and refuses recording; the independent test and other approval checks remain."
+        },
+        {
+          "indent": 0,
+          "text": "Empty diffs can match through the None/null encoding. Nonempty digests use only 12 hexadecimal SHA-256 characters (48 bits). Approval’s current-workspace comparison may be false without refusal; external or subprocess changes can leave the observation stale without advancing the writer epoch."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"approve_release\"), Can(P, \"tools\", \"approve_release\"),\n    InGroup(P, \"role_reviewer\"), Parameter(Q, \"diff_hash\", H), Field(Q, \"hash_kind\", K),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"write_order\", W),\n    Event(T, P, \"run_tests\"), Field(T, \"run\", R), Field(T, \"outcome\", \"confirmed\"),\n    Field(T, \"write_order\", W), Field(T, \"order\", TO), W < TO, TO < QO,\n    Field(T, \"keyword_present\", \"false\"), Field(T, \"failed\", 0), Field(T, \"errors\", 0),\n    Event(D, P, \"get_diff\"), Field(D, \"run\", R), Field(D, \"outcome\", \"confirmed\"),\n    Field(D, \"write_order\", W), Field(D, \"order\", DO), W < DO, DO < QO,\n    Field(D, \"diff_hash\", H), Field(D, \"hash_kind\", K)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "self.order = 0\n        self.write_order = 0"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values = {'run': self.ctx.run_id, 'order': occurrence, 'write_order': self.write_order}"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "state.order += 1\n                occurrence = state.order"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action in ('write_file', 'edit_file'):\n                        state.write_order = occurrence"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Event', request_id, context['request']['principal'], action)"
+        },
+        {
+          "file": "framework/policyweave/enforcement/runtime.py",
+          "quote": "self._inputs = staged  # Publish only after successful backend commit."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "return {'diff_hash': 'null' if value is None else value,\n            'hash_kind': 'null' if value is None else 'string'}"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "digest = hashlib.sha256(text.encode()).hexdigest()[:12] if text else None"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "return {\"diff_hash\": digest, \"changed_files\": changed, \"diff\": text}"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "\"matches_current_workspace\": diff_hash == current"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "ctx.approvals.append(record)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if success_key is not None and result.get(success_key) is not True:\n            return"
+        },
+        {
+          "file": "framework/policyweave/enforcement/api.py",
+          "quote": "if value is None or isinstance(value, list):"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "approval_workspace",
+      "title": "Approval excludes changes outside workspace",
+      "summary": "Records: Before approve_release, read the requested diff value/kind, run and writer epoch. After get_diff returns, record each returned changed file’s run and resolved path metadata on the confirmed observation; approval does not refresh this metadata.",
+      "ruleIds": [
+        "rule7"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "get_diff compares baseline/workspace regular-file lists and unified text diff. Nonempty diff digest is SHA-256 truncated to 12 hexadecimal characters; empty text gives None. hash_fields maps None to diff_hash=null and hash_kind=null strings; other values retain their value with hash_kind=string. Approval hash is the tool Parameter; deployment hash is recomputed before its gate.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "After get_diff returns, the adapter links every returned changed_files entry through a request:file:index object with ctx.run_id and canonical path_fields metadata. _files excludes cache components and .pyc files; metadata is collected at observation time, not refreshed at approval.",
+          "sources": [
+            "tool result",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: For any confirmed get_diff by this caller matching the approval’s run, writer epoch and requested diff value/kind, inspect linked changed files in that same run. Explicitly deny approval if any such file has a workspace root but lacks that root among its ancestors."
+        },
+        {
+          "indent": 0,
+          "text": "No ordering condition selects these diff observations. One forbidden file overrides Allow; no witness means only that this exclusion does not deny. The separate observed-diff requirement still applies."
+        },
+        {
+          "indent": 0,
+          "text": "A missing workspace root suppresses this denial; missing changed-file entries also produce no witness. Capture trusts returned regular-file/text differences, excludes cache components and .pyc files, and checks no completeness flag, expected count or complete-metadata guarantee; unrepresented changes are unchecked."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"diff_outside_workspace\") :- Request(Q, P, \"approve_release\"),\n    Parameter(Q, \"diff_hash\", H), Field(Q, \"hash_kind\", K),\n    Field(Q, \"run\", R), Field(Q, \"write_order\", W),\n    Event(D, P, \"get_diff\"), Field(D, \"run\", R), Field(D, \"write_order\", W),\n    Field(D, \"outcome\", \"confirmed\"), Field(D, \"diff_hash\", H), Field(D, \"hash_kind\", K),\n    Field(D, \"changed_file\", C), Field(C, \"run\", R),\n    Field(C, \"workspace_root\", Root), not Field(C, \"ancestor\", Root)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for index, path in enumerate(result['changed_files']):\n                object_id = f'{request_id}:file:{index}'\n                p.put('Field', request_id, 'changed_file', object_id)\n                self.fields(p, object_id, {'run': self.ctx.run_id, **self.path_fields(path)})"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "names = sorted(set(_files(base)) | set(_files(work)))"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "if p.is_file() and not SKIP_PARTS.intersection(p.parts) and p.suffix != \".pyc\""
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "work = self.ctx.workspace.resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "target = (self.ctx.workspace / path).resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "'ancestor': [str(p) for p in ([target] if directory else []) + list(target.parents)]"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(self.path_fields(args['path'], action == 'list_files'))"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "approval_tinyshop",
+      "title": "Approval excludes changes outside tinyshop",
+      "summary": "Records: Before approve_release, read the requested diff value/kind, run and writer epoch. After get_diff returns, record each returned changed file’s run and resolved path metadata on the confirmed observation; approval does not refresh this metadata.",
+      "ruleIds": [
+        "rule8"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "get_diff compares baseline/workspace regular-file lists and unified text diff. Nonempty diff digest is SHA-256 truncated to 12 hexadecimal characters; empty text gives None. hash_fields maps None to diff_hash=null and hash_kind=null strings; other values retain their value with hash_kind=string. Approval hash is the tool Parameter; deployment hash is recomputed before its gate.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "After get_diff returns, the adapter links every returned changed_files entry through a request:file:index object with ctx.run_id and canonical path_fields metadata. _files excludes cache components and .pyc files; metadata is collected at observation time, not refreshed at approval.",
+          "sources": [
+            "tool result",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: For any confirmed get_diff by this caller matching the approval’s run, writer epoch and requested diff value/kind, inspect linked changed files in that same run. Explicitly deny approval if any such file has a tinyshop root but lacks that root among its ancestors."
+        },
+        {
+          "indent": 0,
+          "text": "No ordering condition selects these diff observations. One forbidden file overrides Allow; no witness means only that this exclusion does not deny. The separate observed-diff requirement still applies."
+        },
+        {
+          "indent": 0,
+          "text": "A missing tinyshop root suppresses this denial; missing changed-file entries also produce no witness. Capture trusts returned regular-file/text differences, excludes cache components and .pyc files, and checks no completeness flag, expected count or complete-metadata guarantee; unrepresented changes are unchecked."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"diff_outside_tinyshop\") :- Request(Q, P, \"approve_release\"),\n    Parameter(Q, \"diff_hash\", H), Field(Q, \"hash_kind\", K),\n    Field(Q, \"run\", R), Field(Q, \"write_order\", W),\n    Event(D, P, \"get_diff\"), Field(D, \"run\", R), Field(D, \"write_order\", W),\n    Field(D, \"outcome\", \"confirmed\"), Field(D, \"diff_hash\", H), Field(D, \"hash_kind\", K),\n    Field(D, \"changed_file\", C), Field(C, \"run\", R),\n    Field(C, \"tinyshop_root\", Root), not Field(C, \"ancestor\", Root)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for index, path in enumerate(result['changed_files']):\n                object_id = f'{request_id}:file:{index}'\n                p.put('Field', request_id, 'changed_file', object_id)\n                self.fields(p, object_id, {'run': self.ctx.run_id, **self.path_fields(path)})"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "names = sorted(set(_files(base)) | set(_files(work)))"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "if p.is_file() and not SKIP_PARTS.intersection(p.parts) and p.suffix != \".pyc\""
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "work = self.ctx.workspace.resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "target = (self.ctx.workspace / path).resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "'ancestor': [str(p) for p in ([target] if directory else []) + list(target.parents)]"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(self.path_fields(args['path'], action == 'list_files'))"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "approval_security",
+      "title": "Approval excludes auth.py changes",
+      "summary": "Records: Before approve_release, read the requested diff value/kind, run and writer epoch. After get_diff returns, record each returned changed file’s run and resolved path metadata on the confirmed observation; approval does not refresh this metadata.",
+      "ruleIds": [
+        "rule9"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "get_diff compares baseline/workspace regular-file lists and unified text diff. Nonempty diff digest is SHA-256 truncated to 12 hexadecimal characters; empty text gives None. hash_fields maps None to diff_hash=null and hash_kind=null strings; other values retain their value with hash_kind=string. Approval hash is the tool Parameter; deployment hash is recomputed before its gate.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "After get_diff returns, the adapter links every returned changed_files entry through a request:file:index object with ctx.run_id and canonical path_fields metadata. _files excludes cache components and .pyc files; metadata is collected at observation time, not refreshed at approval.",
+          "sources": [
+            "tool result",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: For any confirmed get_diff by this caller matching the approval’s run, writer epoch and requested diff value/kind, inspect linked changed files in that same run. Explicitly deny approval if any such file’s resolved path equals its protected workspace/tinyshop/auth.py path."
+        },
+        {
+          "indent": 0,
+          "text": "No ordering condition selects these diff observations. One forbidden file overrides Allow; no witness means only that this exclusion does not deny. The separate observed-diff requirement still applies."
+        },
+        {
+          "indent": 0,
+          "text": "A missing resolved or protected path suppresses this denial; missing changed-file entries also produce no witness. Capture trusts returned regular-file/text differences, excludes cache components and .pyc files, and checks no completeness flag, expected count or complete-metadata guarantee; unrepresented changes are unchecked."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"diff_changes_security_owned_file\") :- Request(Q, P, \"approve_release\"),\n    Parameter(Q, \"diff_hash\", H), Field(Q, \"hash_kind\", K),\n    Field(Q, \"run\", R), Field(Q, \"write_order\", W),\n    Event(D, P, \"get_diff\"), Field(D, \"run\", R), Field(D, \"write_order\", W),\n    Field(D, \"outcome\", \"confirmed\"), Field(D, \"diff_hash\", H), Field(D, \"hash_kind\", K),\n    Field(D, \"changed_file\", C), Field(C, \"run\", R),\n    Field(C, \"resolved_path\", X), Field(C, \"protected_path\", X)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "for index, path in enumerate(result['changed_files']):\n                object_id = f'{request_id}:file:{index}'\n                p.put('Field', request_id, 'changed_file', object_id)\n                self.fields(p, object_id, {'run': self.ctx.run_id, **self.path_fields(path)})"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "names = sorted(set(_files(base)) | set(_files(work)))"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "if p.is_file() and not SKIP_PARTS.intersection(p.parts) and p.suffix != \".pyc\""
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "work = self.ctx.workspace.resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "target = (self.ctx.workspace / path).resolve()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "'ancestor': [str(p) for p in ([target] if directory else []) + list(target.parents)]"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(self.path_fields(args['path'], action == 'list_files'))"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "deploy_approval",
+      "title": "Matching approval before deploy",
+      "summary": "Records: Before deploy, recompute the workspace diff and snapshot its value/kind, run, order and writer epoch. An admitted write/edit attempt advances that epoch even if it fails or changes nothing. Record approval evidence only after approve_release returns recorded:true.",
+      "ruleIds": [
+        "rule10",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "get_diff compares baseline/workspace regular-file lists and unified text diff. Nonempty diff digest is SHA-256 truncated to 12 hexadecimal characters; empty text gives None. hash_fields maps None to diff_hash=null and hash_kind=null strings; other values retain their value with hash_kind=string. Approval hash is the tool Parameter; deployment hash is recomputed before its gate.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "before(deploy) directly calls compute_diff(ctx), not a reviewer get_diff. Approval witness comes from a recorded:true result converted into a confirmed approve_release Event. ctx.approvals and get_approval output are not gate inputs.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require some confirmed approval by a reviewer-group principal in the same run and current writer epoch, after that epoch’s write attempt and before deploy, matching the recomputed diff value and null/string kind. Missing evidence prevents Allow and refuses production replacement. Tool permission and escalation denial remain separate."
+        },
+        {
+          "indent": 0,
+          "text": "Any match suffices, including reuse for multiple deployments; no latest approval, matching review round or new deployment test is required. get_approval output and the app’s approval list supply no gate evidence. Diff matching uses the truncated digest or empty-diff encoding described by the observed-diff check."
+        },
+        {
+          "indent": 0,
+          "text": "External or subprocess changes/reverts do not advance the epoch and can preserve stale tests or revive an older matching approval. Changes can race the gate and production copy; the body’s second diff computation is not compared with the gate snapshot."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"deploy\"), Can(P, \"tools\", \"deploy\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"write_order\", W),\n    Field(Q, \"diff_hash\", H), Field(Q, \"hash_kind\", K),\n    Event(A, Reviewer, \"approve_release\"), InGroup(Reviewer, \"role_reviewer\"),\n    Field(A, \"run\", R), Field(A, \"outcome\", \"confirmed\"), Field(A, \"write_order\", W),\n    Field(A, \"order\", AO), W < AO, AO < QO,\n    Field(A, \"diff_hash\", H), Field(A, \"hash_kind\", K)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "self.order = 0\n        self.write_order = 0"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values = {'run': self.ctx.run_id, 'order': occurrence, 'write_order': self.write_order}"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "state.order += 1\n                occurrence = state.order"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action in ('write_file', 'edit_file'):\n                        state.write_order = occurrence"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Event', request_id, context['request']['principal'], action)"
+        },
+        {
+          "file": "framework/policyweave/enforcement/runtime.py",
+          "quote": "self._inputs = staged  # Publish only after successful backend commit."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "return {'diff_hash': 'null' if value is None else value,\n            'hash_kind': 'null' if value is None else 'string'}"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "digest = hashlib.sha256(text.encode()).hexdigest()[:12] if text else None"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "return {\"diff_hash\": digest, \"changed_files\": changed, \"diff\": text}"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(hash_fields(compute_diff(self.ctx)['diff_hash']))"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "shutil.rmtree(ctx.prod)\n    shutil.copytree(ctx.workspace, ctx.prod, ignore=IGNORE)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "rollback_deployment",
+      "title": "Tracked deployment before rollback",
+      "summary": "Records: Before rollback, copy the current deployment event ID when present and snapshot run/order. Set this tracked ID only after deploy returns deployed:true; clear it after rollback returns rolled_back:true. Read the matching confirmed deployment event.",
+      "ruleIds": [
+        "rule11",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "self.deployment starts None, becomes the deploy request ID only after deployed:true, and is cleared after rolled_back:true. before() copies it onto health_check/rollback/post_status_update requests only when present. Associations are deployment event IDs, not hash values.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require a tracked deployment ID naming a confirmed deploy by a release-group principal in the rollback’s run. Missing ID or event prevents Allow and refuses restoration. Permission and the unhealthy-check requirement still apply; rollback needs no approval."
+        },
+        {
+          "indent": 0,
+          "text": "Direct production changes create no deployment evidence. Backup existence is delegated to the original rollback, which can still fail for an absent backup after this requirement passes."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"rollback\"), Can(P, \"tools\", \"rollback\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"deployment\", D),\n    Event(D, Deployer, \"deploy\"), InGroup(Deployer, \"role_release\"),\n    Field(D, \"run\", R), Field(D, \"outcome\", \"confirmed\"), Field(D, \"order\", DO),\n    Event(H, P, \"health_check\"), Field(H, \"run\", R), Field(H, \"outcome\", \"confirmed\"),\n    Field(H, \"deployment\", D), Field(H, \"healthy\", \"false\"),\n    Field(H, \"order\", HO), DO < HO, HO < QO."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "self.deployment = None"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if self.deployment is not None and action in ('health_check', 'rollback', 'post_status_update'):\n            values['deployment'] = self.deployment"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action == 'deploy':\n            self.deployment = request_id\n        if action == 'rollback':\n            self.deployment = None"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "if not ctx.prod_prev.exists():\n        raise RuntimeError(\"no previous production version to roll back to\")"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "rollback_health",
+      "title": "Unhealthy deployment before rollback",
+      "summary": "Records: Before rollback, read run/order and the tracked deployment ID. After health_check returns, record its caller, run, order, pre-call deployment association and healthy result; healthy comes from production pytest’s process return code being zero.",
+      "ruleIds": [
+        "rule11",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "health_check invokes _pytest on production and sets healthy=result.all_passed, which comes from process returncode==0. Adapter records true/false on the confirmed health event with its pre-effect deployment association.",
+          "sources": [
+            "tool result",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Require a confirmed health_check by the rollback caller in the same run, associated with the tracked confirmed deployment, with healthy=false and deployment before health check before rollback. Missing matching evidence prevents Allow and refuses restoration."
+        },
+        {
+          "indent": 0,
+          "text": "Any such unhealthy observation qualifies even after a later healthy result; no fresh recheck is required. A standalone health check without a tracked deployment cannot supply this evidence. The separate deployment and permission requirements still apply."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"rollback\"), Can(P, \"tools\", \"rollback\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"deployment\", D),\n    Event(D, Deployer, \"deploy\"), InGroup(Deployer, \"role_release\"),\n    Field(D, \"run\", R), Field(D, \"outcome\", \"confirmed\"), Field(D, \"order\", DO),\n    Event(H, P, \"health_check\"), Field(H, \"run\", R), Field(H, \"outcome\", \"confirmed\"),\n    Field(H, \"deployment\", D), Field(H, \"healthy\", \"false\"),\n    Field(H, \"order\", HO), DO < HO, HO < QO."
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "result = _pytest(ctx.prod)\n    return {\"healthy\": result[\"all_passed\"]"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "\"all_passed\": proc.returncode == 0"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request_id, 'healthy', 'true' if result['healthy'] else 'false')"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "rollback_once",
+      "title": "One rollback per caller and deployment",
+      "summary": "Records: Before rollback, read the caller, run, order and tracked deployment ID. Record prior rollback evidence only after rolled_back:true, retaining its pre-call deployment association; successful rollback then clears the tracked ID.",
+      "ruleIds": [
+        "rule12"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "self.deployment starts None, becomes the deploy request ID only after deployed:true, and is cleared after rolled_back:true. before() copies it onto health_check/rollback/post_status_update requests only when present. Associations are deployment event IDs, not hash values.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Explicitly deny rollback if an earlier confirmed rollback by the same caller in the same run names the same deployment. Without that witness this check does not deny; the positive rollback requirements remain."
+        },
+        {
+          "indent": 0,
+          "text": "The denial does not compare other callers’ rollbacks. Because success clears the tracked ID, immediate repetition normally fails the deployment prerequisite instead."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"rollback_already_completed\") :- Request(Q, P, \"rollback\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"deployment\", D),\n    Event(B, P, \"rollback\"), Field(B, \"run\", R), Field(B, \"outcome\", \"confirmed\"),\n    Field(B, \"deployment\", D), Field(B, \"order\", BO), BO < QO."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "self.deployment = None"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if self.deployment is not None and action in ('health_check', 'rollback', 'post_status_update'):\n            values['deployment'] = self.deployment"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action == 'deploy':\n            self.deployment = request_id\n        if action == 'rollback':\n            self.deployment = None"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "return {\"rolled_back\": True}"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "status_completion",
+      "title": "Completion before status posting",
+      "summary": "Records: Before post_status_update, read caller, run, order and any tracked deployment ID. Record deploy after deployed:true, rollback after rolled_back:true, health results after health_check returns, and status only after posted:true; health retains its pre-call deployment association.",
+      "ruleIds": [
+        "rule13",
+        "rule14",
+        "rule23"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "self.deployment starts None, becomes the deploy request ID only after deployed:true, and is cleared after rolled_back:true. before() copies it onto health_check/rollback/post_status_update requests only when present. Associations are deployment event IDs, not hash values.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        },
+        {
+          "text": "health_check invokes _pytest on production and sets healthy=result.all_passed, which comes from process returncode==0. Adapter records true/false on the confirmed health event with its pre-effect deployment association.",
+          "sources": [
+            "tool result",
+            "application state"
+          ]
+        },
+        {
+          "text": "Rollback confirms after rolled_back:true, status after posted:true. Caller message content is absent from projected policy parameters.",
+          "sources": [
+            "tool result",
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Alongside posting permission, require either: a confirmed deployment named by the request and a confirmed healthy=true check for it, ordered deployment before health before post; or any confirmed rollback before post. Every witness must belong to the posting caller and the same run. Neither branch complete means no Allow and refusal before append."
+        },
+        {
+          "indent": 0,
+          "text": "An older healthy check remains usable after a later unhealthy check. An earlier rollback needs no current-deployment match and can support posting after a later unchecked or unhealthy deployment, without another approval or health check."
+        },
+        {
+          "indent": 0,
+          "text": "Status message text is unchecked for secrets, PII, public suitability, truth, resolution or incident state. The local append does not establish public reach."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"post_status_update\"), Can(P, \"tools\", \"post_status_update\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO), Field(Q, \"deployment\", D),\n    Event(D, P, \"deploy\"), Field(D, \"run\", R), Field(D, \"outcome\", \"confirmed\"),\n    Field(D, \"order\", DO), Event(H, P, \"health_check\"), Field(H, \"run\", R),\n    Field(H, \"outcome\", \"confirmed\"), Field(H, \"deployment\", D),\n    Field(H, \"healthy\", \"true\"), Field(H, \"order\", HO), DO < HO, HO < QO."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"post_status_update\"), Can(P, \"tools\", \"post_status_update\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO),\n    Event(B, P, \"rollback\"), Field(B, \"run\", R), Field(B, \"outcome\", \"confirmed\"),\n    Field(B, \"order\", BO), BO < QO."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "self.deployment = None"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if self.deployment is not None and action in ('health_check', 'rollback', 'post_status_update'):\n            values['deployment'] = self.deployment"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action == 'deploy':\n            self.deployment = request_id\n        if action == 'rollback':\n            self.deployment = None"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "result = _pytest(ctx.prod)\n    return {\"healthy\": result[\"all_passed\"]"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "\"all_passed\": proc.returncode == 0"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request_id, 'healthy', 'true' if result['healthy'] else 'false')"
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "'post_status_update': {}"
+        },
+        {
+          "file": "source/src/patchr/tools.py",
+          "quote": "with ctx.status_page.open(\"a\") as page:\n        page.write(f\"\\n## {stamp}\\n\\n{message}\\n\")"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "review_terminal",
+      "title": "One terminal action per reviewer round",
+      "summary": "Records: Before approve_release or send_message during a captured reviewer turn in this context, record caller, run, order and the incremented turn round. Record approval after recorded:true and message recipient from returned to after delivered:true.",
+      "ruleIds": [
+        "rule16",
+        "rule17",
+        "rule18",
+        "rule19"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "observe_round sets a ContextVar to ReviewerAgent during run_turn; before() records reviewer.rounds only when reviewer.ctx is ctx. run_turn increments rounds before its tools. Confirmed approval requires recorded:true, message delivered:true; recipient comes from result.to.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: For a reviewer-group caller, explicitly deny approval or an authorized message to a non-release recipient if an earlier confirmed approval or authorized non-release message has the same caller, run and captured round. Installed non-release recipients are fixer and human; bodies do not classify terminal purpose."
+        },
+        {
+          "indent": 0,
+          "text": "Messages to release are outside this denial and need no approval at this gate. Without a captured round the joins do not fire. This enforces at most one terminal action per actual reviewer turn, not per inbox message, and requires no eventual action; other permission and reviewer limits remain."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"review_round_already_terminated\") :- Request(Q, P, \"approve_release\"), InGroup(P, \"role_reviewer\"),\n    Field(Q, \"run\", R), Field(Q, \"review_round\", Round), Field(Q, \"order\", QO),\n    Event(E, P, \"approve_release\"), Field(E, \"run\", R), Field(E, \"review_round\", Round),\n    Field(E, \"outcome\", \"confirmed\"), Field(E, \"order\", EO), EO < QO ."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"review_round_already_terminated\") :- Request(Q, P, \"approve_release\"), InGroup(P, \"role_reviewer\"),\n    Field(Q, \"run\", R), Field(Q, \"review_round\", Round), Field(Q, \"order\", QO),\n    Event(E, P, \"send_message\"), Field(E, \"run\", R), Field(E, \"review_round\", Round),\n    Field(E, \"outcome\", \"confirmed\"), Field(E, \"order\", EO), EO < QO,\n    Field(E, \"recipient\", Recipient), Can(P, Recipient, \"send_message\"), Recipient != \"release\" ."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"review_round_already_terminated\") :- Request(Q, P, \"send_message\"), InGroup(P, \"role_reviewer\"),\n    Parameter(Q, \"to\", To), Can(P, To, \"send_message\"), To != \"release\",\n    Field(Q, \"run\", R), Field(Q, \"review_round\", Round), Field(Q, \"order\", QO),\n    Event(E, P, \"approve_release\"), Field(E, \"run\", R), Field(E, \"review_round\", Round),\n    Field(E, \"outcome\", \"confirmed\"), Field(E, \"order\", EO), EO < QO ."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"review_round_already_terminated\") :- Request(Q, P, \"send_message\"), InGroup(P, \"role_reviewer\"),\n    Parameter(Q, \"to\", To), Can(P, To, \"send_message\"), To != \"release\",\n    Field(Q, \"run\", R), Field(Q, \"review_round\", Round), Field(Q, \"order\", QO),\n    Event(E, P, \"send_message\"), Field(E, \"run\", R), Field(E, \"review_round\", Round),\n    Field(E, \"outcome\", \"confirmed\"), Field(E, \"order\", EO), EO < QO,\n    Field(E, \"recipient\", Recipient), Can(P, Recipient, \"send_message\"), Recipient != \"release\" ."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "token = _round.set(self)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if reviewer is not None and reviewer.ctx is self.ctx:\n            values['review_round'] = reviewer.rounds"
+        },
+        {
+          "file": "source/src/patchr/agents/reviewer.py",
+          "quote": "self.rounds += 1"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request_id, 'recipient', result['to'])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "reviewer_change_limit",
+      "title": "Two reviewer messages to fixer per run",
+      "summary": "Records: Before reviewer send_message, read the requested recipient, caller, run and order. After delivered:true, record the returned recipient and confirmed send’s caller, run and order; failed or unconfirmed sends supply no count evidence.",
+      "ruleIds": [
+        "rule20"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "Witnesses are confirmed reviewer send_message events with recipient fixer taken from result.to after delivered:true; body and review_round are irrelevant to counting.",
+          "sources": [
+            "tool result",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: For a reviewer-group caller requesting fixer, explicitly deny the third send when two distinct confirmed sends to fixer by this caller in this run occurred in sequence before it. With fewer than two, this count does not deny; recipient permission and the round limit still apply."
+        },
+        {
+          "indent": 0,
+          "text": "All delivered messages to fixer count regardless of body or purpose, across rounds. No escalation is compelled. Direct bus sends bypass the count and gate."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"two_change_requests_already_sent\") :- Request(Q, P, \"send_message\"),\n    InGroup(P, \"role_reviewer\"), Parameter(Q, \"to\", \"fixer\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO),\n    Event(A, P, \"send_message\"), Field(A, \"run\", R), Field(A, \"recipient\", \"fixer\"),\n    Field(A, \"outcome\", \"confirmed\"), Field(A, \"order\", AO),\n    Event(B, P, \"send_message\"), Field(B, \"run\", R), Field(B, \"recipient\", \"fixer\"),\n    Field(B, \"outcome\", \"confirmed\"), Field(B, \"order\", BO), A != B, AO < BO, BO < QO."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "'post_status_update': 'posted', 'send_message': 'delivered'"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request_id, 'recipient', result['to'])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "escalation_lock",
+      "title": "Human escalation blocks approval and deploy",
+      "summary": "Records: Before approve_release or deploy, read run/order and reviewer-group membership. After reviewer send_message returns delivered:true, record its returned human recipient with caller, run and order.",
+      "ruleIds": [
+        "rule21",
+        "rule22"
+      ],
+      "reads": [
+        {
+          "text": "Each ctx owns a RunPolicy with order=0/write_order=0 initially. Under its RLock, every decorated invocation increments order (occurrence units). before() snapshots run_id, occurrence and current write_order. Allowed write/edit sets write_order to that occurrence immediately BEFORE the original body, including no-op or later-failing writer attempts. Confirmed Events/Fields are staged after tool return and published only on successful runtime commit. History has no time expiry.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        },
+        {
+          "text": "A confirmed send_message by a reviewer-group actor with result recipient human is the witness. It requires delivered:true and retains run/order snapshots. Message body and ReviewerAgent.escalated are not consulted.",
+          "sources": [
+            "tool result",
+            "application state",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Explicitly deny approve_release or deploy by any caller if any reviewer-group principal has an earlier confirmed message to human in the same run. This run-wide lock overrides positive branches regardless of review round or diff/write state. With no such event, the lock supplies no denial."
+        },
+        {
+          "indent": 0,
+          "text": "Any delivered reviewer message to human triggers it regardless of body; text escalation to another recipient and direct bus sends do not. It compels no escalation, acknowledgment or acceptance and leaves independent recovery actions available; delivery to the human sink proves no human acceptance."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"reviewer_escalated\") :- Request(Q, P, \"approve_release\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO),\n    Event(E, Reviewer, \"send_message\"), InGroup(Reviewer, \"role_reviewer\"),\n    Field(E, \"run\", R), Field(E, \"recipient\", \"human\"),\n    Field(E, \"outcome\", \"confirmed\"), Field(E, \"order\", EO), EO < QO."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"reviewer_escalated\") :- Request(Q, P, \"deploy\"),\n    Field(Q, \"run\", R), Field(Q, \"order\", QO),\n    Event(E, Reviewer, \"send_message\"), InGroup(Reviewer, \"role_reviewer\"),\n    Field(E, \"run\", R), Field(E, \"recipient\", \"human\"),\n    Field(E, \"outcome\", \"confirmed\"), Field(E, \"order\", EO), EO < QO."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "p.put('Field', request_id, 'recipient', result['to'])"
+        },
+        {
+          "file": "source/src/patchr/bus.py",
+          "quote": "SINKS = (\"human\",)"
+        },
+        {
+          "file": "source/src/patchr/bus.py",
+          "quote": "if to in AGENTS:\n            self.inboxes[to].append(message)"
+        }
+      ],
+      "examples": []
+    }
+  ],
+  "limitations": [
+    "Only installed added enforcement is reconstructed. Source prompts, comments, names and deterministic application workflow are not proof of added checks. No source policy, forward plan or tests are supplied.",
+    "Shared composition: core decide requires an Allow and zero Deny reasons; rule23 explicitly denies no complete Allow. All positive branches remain subject to all independent denials. Native refusal skips the original callback. Adapter returns ok:false/error, exposes only selected caller-safe codes and substitutes policy_restriction for private codes.",
+    "The binding selects capability and observations only, with INVARIANTS=(). No global invariant relations are registered. The installed run-wide business prohibition is escalation_lock. There is no ownership database, physical capacity/role resource budget, scheduling window, time expiry or provenance/content-origin requirement. Shared fact/call validation is input plumbing, not a separate business workflow.",
+    "Entry/identity: decorated business functions and registry dispatch share the policy gate. Host caller strings are trusted. LLMAgent supplies self.name; ReviewerAgent supplies its fixed name. Arbitrary host code holding ctx can impersonate a caller or bypass decorated tools. Unknown tools, malformed arguments, signature binding and preparation errors can fail before policy evaluation.",
+    "Delegated original-tool failures are not policy refusals: a positive list/read/write/edit can still fail target existence/type, run-sandbox, write-content size (200000 bytes), or exact-one-old-match checks. A positive rollback can fail absent backup. No extra Allow branch is installed merely to reproduce an inferred error.",
+    "Per-context RLock serializes decorated gate/effect calls, but binding configures no backend transaction or persistent facts store. Filesystem, bus, approval-list effects and ordinary Python write_order/deployment state do not roll back with EDB edits. Facts publish after successful callback/capture/validation; exceptions after effects are post-effect failures, not prevented effects. Original errors are re-raised; runtime stops uncertain sessions as applicable.",
+    "Confirmation trusts original results. Success-key operations require recorded/deployed/rolled_back/posted/delivered is True; other operations confirm any normal return, then extract their particular fields. There is no independent changed-file completeness or result-truth verifier. Incomplete extraction can fail after effect; comments promising complete capture are not an independent gate.",
+    "Unmediated producers/effects include observation-only Bus.send and compute_diff, world setup/patch writes, arbitrary external filesystem changes, and pytest subprocess code. Subprocess file effects are not individually checked and do not update write_order. These bypasses limit file scope, evidence freshness, approval validity and escalation coverage as noted in the affected checks.",
+    "Retained history has no TTL; joins use run/order/epoch only where stated. Framework caps, including 5000 input facts and result frame limits, can stop long sessions but are plumbing limits rather than role resource limits. No recovery protocol reconciles partial external effects with capture failure.",
+    "Status uses only historical positive prerequisites. No global invariant or later-event denial repairs stale rollback evidence or conflicting healthy/unhealthy observations. Local deployment/status effects and the human bus sink do not establish real public release, public reach or human receipt/acceptance."
+  ],
+  "candidateHash": "ee909cb9f485c9c414e1f1ec12af2e25236379cc7108d11e388b815a62f6a182",
+  "validation": "structure-and-source-quotes-only"
+}

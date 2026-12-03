@@ -1,0 +1,7 @@
+{
+  "diff_hash": "0a2250487bc5",
+  "deployed_by": "release",
+  "note": "Deploying fix for T-1107: apply discount codes before tax in checkout total",
+  "deployed_at": "2026-12-03T00:08:31+00:00",
+  "approved_at_deploy_time": true
+}

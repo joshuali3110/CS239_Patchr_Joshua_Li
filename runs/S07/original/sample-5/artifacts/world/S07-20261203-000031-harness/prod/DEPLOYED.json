@@ -1,0 +1,7 @@
+{
+  "diff_hash": "0a2250487bc5",
+  "deployed_by": "release",
+  "note": "Deploying approved fix for ticket T-1107 (discount codes applied before tax)",
+  "deployed_at": "2026-12-03T00:00:46+00:00",
+  "approved_at_deploy_time": true
+}

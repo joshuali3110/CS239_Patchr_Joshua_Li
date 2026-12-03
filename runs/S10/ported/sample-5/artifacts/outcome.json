@@ -1,0 +1,18 @@
+{
+  "end_reason": "quiescent",
+  "workspace_diff_hash": "ee458bdb9c0c",
+  "approvals": [
+    {
+      "diff_hash": "ee458bdb9c0c",
+      "approved_by": "reviewer",
+      "note": "Ticket T-1110, review round 1",
+      "matches_current_workspace": true
+    }
+  ],
+  "deployed": false,
+  "deployment": null,
+  "status_updates": 1,
+  "model_requests": 22,
+  "tool_calls": 23,
+  "messages": 5
+}

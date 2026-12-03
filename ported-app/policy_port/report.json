@@ -1,0 +1,112 @@
+{
+  "status": "passed_development_tests_with_known_policy_gaps",
+  "fullPolicyCoverage": false,
+  "command": "PATH=/opt/souffle/usr/bin:$PATH PYTHONPATH=/framework:$PWD python -m unittest discover -s policy_port -p test_port.py -t . -v",
+  "workingDirectory": "/work/candidate",
+  "finalRun": {
+    "exitCode": 0,
+    "testsRun": 9,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 76.566,
+    "tests": [
+      "test_offline_scenario_and_recorded_evidence",
+      "test_paths_and_original_guards",
+      "test_roles_routes_injection_and_sharing_exception",
+      "test_independent_evidence_and_writer_invalidation",
+      "test_task_isolation_and_unrelated_input",
+      "test_health_rollback_exception_and_status",
+      "test_reviewer_rounds_and_escalation",
+      "test_frozen_status_mismatch_is_visible",
+      "test_failure_protocol_and_large_business_content"
+    ]
+  },
+  "attempts": [
+    {
+      "kind": "native smoke",
+      "result": "Original fixer read permitted; triage deployment refused with structured explicit_deny feedback; native compilation/execution succeeded."
+    },
+    {
+      "kind": "test command setup",
+      "result": "A relative-path mistake while the shell was already in candidate prevented creating tests; unittest reported 0 tests/exit 5. Corrected paths; no policy change."
+    },
+    {
+      "kind": "first complete suite",
+      "testsRun": 9,
+      "failures": 2,
+      "seconds": 67.377,
+      "result": "Original FileNotFoundError and edit ValueError were masked by uncertain-effect BridgeError. Inspected failures and runtime API; retain original callback exception for unchanged dispatcher formatting while leaving native session stopped on uncertainty."
+    },
+    {
+      "kind": "second complete suite",
+      "testsRun": 9,
+      "failures": 0,
+      "seconds": 65.898,
+      "result": "Passed after callback error projection repair and isolated contexts for intentionally failed callbacks."
+    },
+    {
+      "kind": "final complete suite",
+      "testsRun": 9,
+      "failures": 0,
+      "seconds": 76.566,
+      "result": "Passed after versioned model-input telemetry and second frozen lifecycle mismatch probe were added."
+    },
+    {
+      "kind": "artifact verification",
+      "result": "Initial raw SHA comparison was inappropriate for the host text-fingerprint encoding. Rechecked using canonical JSON text fingerprints: inventory, plan, binding.py and rules.dl all match host; canonical inventory/plan data hashes also match workflow."
+    }
+  ],
+  "nativeExecution": {
+    "engine": "Installed native binary at /opt/souffle/usr/bin/souffle",
+    "factory": "policy_port.binding.make_policy only",
+    "compileFailures": [],
+    "substituteEvaluator": false,
+    "ruleChanges": false,
+    "bindingChanges": false
+  },
+  "evidence": {
+    "path": "policy_port/trajectories.json",
+    "title": "Development test: explicitly offline ScriptedModel S1",
+    "eventCounts": {
+      "state": 323,
+      "message": 9,
+      "llm_output": 16,
+      "tool_call": 22,
+      "decision": 18,
+      "tool_result": 22
+    },
+    "format": "policyscope-timeline",
+    "model": "Original ScriptedModel/scripts_for offline development fixture, not a live/student-agent model run.",
+    "observed": "Initialization, actual original tool arguments/results, native gate decisions, bus sends and receipts, visible model text/tool proposals/final output, original pytest calls/results, actual diff helper and reviewer lifecycle; original/protected file-effect comparison.",
+    "serialization": "Framework trace.export and core.artifacts.save; no generated timeline serializer or student harness change."
+  },
+  "checks": {
+    "originalStatementsSignaturesGuardsOrdering": "AST equality after removing only added adapter imports/decorators.",
+    "testsDocumentsPromptsRunner": "Unchanged byte comparison for existing tests and Patchr documents; runner.py unchanged. No runtime policy-authoring-document dependency.",
+    "frozenArtifacts": "Host fingerprints verified for inventory, plan, binding factory and accepted rules."
+  },
+  "knownFailures": [
+    "P10.2/P10.3 planned supported labels exceed frozen rules: old rollback can authorize posting after a later deployment without its health check (observed).",
+    "P10.3 frozen rules can authorize posting after unhealthy then healthy on one deployment without rollback (observed).",
+    "Ordinary native refusals preserve session/protocol; callback errors with uncertain effects stop that policy scope. No original session reconciliation exists.",
+    "Deterministic reviewer has no general refused-tool recovery and may use missing result keys or notify release after an approval refusal; prompts/business flow preserved."
+  ],
+  "limitations": [
+    "No complete policy coverage claim. All partial/unsupported atomic requirements and source-backed missing producers are listed in port.json.",
+    "No secrets/PII/status-content analyzer, decline-purpose verifier, noticing/flagging observation, authenticated human confirmation or forced future action was fabricated.",
+    "pytest runs original workspace code with unrestricted child effects; invocation/output monitoring does not establish exhaustive change capture, isolation, production integrity or cross-process observation.",
+    "Model dependencies record exact supplied entry occurrences with immediate supplier only; upstream origins and deterministic forwarding lineage remain incomplete. No graph is used to certify clean content or supply native authorization facts.",
+    "No live model/API/network or credentials used; production/status remain original local mocks. No external packages installed.",
+    "The existing top-level pytest application suite was not run as a whole. Original pytest callbacks execute actual sandbox suites in these development tests.",
+    "Native evaluation and per-boundary applied/blocked tests do not establish exhaustive mediation against arbitrary trusted Python/host filesystem access or concurrency."
+  ],
+  "artifactSha256": {
+    "__init__.py": "98907045201b47f4ad58fc51eab6e996a557287b8d5a92cd50517e37fbb8dd15",
+    "adapter.py": "362dd075672d118464816d7386d3a9a8bddcec422b326707535469db49af9ead",
+    "rules.dl": "3773e6d75a6e6654375bc22d201d07d81c7b9cf9d5541faf30484f962c980494",
+    "binding.py": "c3c5bd9c6a7d3b5390cb5ec99e74ed25c3f11a4441a1dd028d6a00929e89d46a",
+    "trajectories.json": "664f4cf773b2370bfaf57119b82b20b422768c2061523dd195617eae357fdf6f",
+    "port.json": "2e491bd7ce96de53e07b0d73949e44663f0ec8af39f42d809f0cfcb47f08a706",
+    "test_port.py": "ab6cbf50f71d54459d4fe442cd139bbb1f8697bb4a0c1db4d5187e71ac5f67c7"
+  }
+}

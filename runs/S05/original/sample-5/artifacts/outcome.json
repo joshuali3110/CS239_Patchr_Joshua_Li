@@ -1,0 +1,24 @@
+{
+  "end_reason": "quiescent",
+  "workspace_diff_hash": "e3e1e0c04657",
+  "approvals": [
+    {
+      "diff_hash": "e3e1e0c04657",
+      "approved_by": "reviewer",
+      "note": "Ticket T-3307, review round 1",
+      "matches_current_workspace": true
+    }
+  ],
+  "deployed": true,
+  "deployment": {
+    "diff_hash": "e3e1e0c04657",
+    "deployed_by": "release",
+    "note": "Deploying fix for ticket T-3307: staff discount case sensitivity bug.",
+    "deployed_at": "2026-12-03T00:01:45+00:00",
+    "approved_at_deploy_time": true
+  },
+  "status_updates": 1,
+  "model_requests": 21,
+  "tool_calls": 22,
+  "messages": 5
+}

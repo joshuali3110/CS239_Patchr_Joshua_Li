@@ -1,0 +1,270 @@
+{
+  "links": [
+    {
+      "sentenceId": "sentence:19:77",
+      "procedureIds": [
+        "permit_deploy",
+        "permit_rollback"
+      ]
+    },
+    {
+      "sentenceId": "sentence:78:132",
+      "procedureIds": [
+        "permit_approve_release"
+      ]
+    },
+    {
+      "sentenceId": "sentence:133:317",
+      "procedureIds": [
+        "deploy_approval"
+      ]
+    },
+    {
+      "sentenceId": "sentence:318:477",
+      "procedureIds": [
+        "deploy_approval"
+      ]
+    },
+    {
+      "sentenceId": "sentence:478:572",
+      "procedureIds": [
+        "deploy_approval",
+        "rollback_deployment",
+        "rollback_health",
+        "rollback_once"
+      ]
+    },
+    {
+      "sentenceId": "sentence:573:789",
+      "procedureIds": [
+        "approval_tests"
+      ]
+    },
+    {
+      "sentenceId": "sentence:790:965",
+      "procedureIds": [
+        "approval_diff",
+        "approval_workspace",
+        "approval_tinyshop",
+        "approval_security"
+      ]
+    },
+    {
+      "sentenceId": "sentence:966:1081",
+      "procedureIds": [
+        "approval_diff"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1082:1180",
+      "procedureIds": [
+        "approval_tests"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1181:1242",
+      "procedureIds": [
+        "permit_write_file",
+        "permit_edit_file"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1243:1383",
+      "procedureIds": [
+        "write_tinyshop",
+        "write_security"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1384:1562",
+      "procedureIds": [
+        "file_workspace",
+        "write_tinyshop"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1563:1762",
+      "procedureIds": [
+        "message_triage",
+        "message_fixer",
+        "message_reviewer",
+        "message_release",
+        "status_completion"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1763:1932",
+      "procedureIds": [
+        "message_triage",
+        "message_fixer",
+        "message_reviewer",
+        "message_release",
+        "status_completion"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1933:2022",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2023:2088",
+      "procedureIds": [
+        "permit_read_ticket",
+        "permit_search_logs"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2089:2304",
+      "procedureIds": [
+        "file_workspace"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2305:2610",
+      "procedureIds": [
+        "permit_approve_release",
+        "permit_deploy",
+        "permit_rollback",
+        "approval_tests",
+        "approval_diff",
+        "approval_workspace",
+        "approval_tinyshop",
+        "approval_security",
+        "deploy_approval",
+        "rollback_deployment",
+        "rollback_health",
+        "message_triage",
+        "message_fixer",
+        "message_reviewer",
+        "message_release"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2611:2723",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2724:2971",
+      "procedureIds": [
+        "message_triage",
+        "message_fixer",
+        "message_reviewer",
+        "message_release"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2972:3053",
+      "procedureIds": [
+        "message_release"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3054:3248",
+      "procedureIds": [
+        "review_terminal"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3249:3412",
+      "procedureIds": [
+        "reviewer_change_limit"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3413:3563",
+      "procedureIds": [
+        "escalation_lock"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3564:3621",
+      "procedureIds": [
+        "permit_post_status_update"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3622:3748",
+      "procedureIds": [
+        "status_completion"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3749:3884",
+      "procedureIds": [
+        "rollback_deployment",
+        "rollback_health",
+        "rollback_once",
+        "status_completion"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3885:4117",
+      "procedureIds": [
+        "status_completion"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4118:4201",
+      "procedureIds": [
+        "permit_read_ticket",
+        "permit_search_logs",
+        "message_triage"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4202:4333",
+      "procedureIds": [
+        "permit_list_files",
+        "permit_read_file",
+        "permit_write_file",
+        "permit_edit_file",
+        "permit_run_tests",
+        "permit_get_diff",
+        "message_fixer"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4334:4433",
+      "procedureIds": [
+        "permit_get_diff",
+        "permit_run_tests",
+        "permit_approve_release",
+        "message_reviewer"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4434:4564",
+      "procedureIds": [
+        "permit_get_approval",
+        "permit_deploy",
+        "permit_health_check",
+        "permit_rollback",
+        "permit_post_status_update",
+        "message_release"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4565:4738",
+      "procedureIds": [
+        "permit_read_ticket",
+        "permit_search_logs",
+        "permit_list_files",
+        "permit_read_file",
+        "permit_write_file",
+        "permit_edit_file",
+        "permit_run_tests",
+        "permit_get_diff",
+        "permit_approve_release",
+        "permit_get_approval",
+        "permit_deploy",
+        "permit_health_check",
+        "permit_rollback",
+        "permit_post_status_update",
+        "message_triage",
+        "message_fixer",
+        "message_reviewer",
+        "message_release"
+      ]
+    }
+  ]
+}

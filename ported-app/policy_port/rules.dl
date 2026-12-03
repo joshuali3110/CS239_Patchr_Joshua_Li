@@ -1,0 +1,209 @@
+PrincipalGroup("triage", "role_triage").
+PrincipalGroup("fixer", "role_fixer").
+PrincipalGroup("reviewer", "role_reviewer").
+PrincipalGroup("release", "role_release").
+Capability("role_triage", "tools", "read_ticket").
+Capability("role_triage", "tools", "search_logs").
+Capability("role_fixer", "tools", "list_files").
+Capability("role_fixer", "tools", "read_file").
+Capability("role_fixer", "tools", "write_file").
+Capability("role_fixer", "tools", "edit_file").
+Capability("role_fixer", "tools", "run_tests").
+Capability("role_fixer", "tools", "get_diff").
+Capability("role_reviewer", "tools", "get_diff").
+Capability("role_reviewer", "tools", "run_tests").
+Capability("role_reviewer", "tools", "approve_release").
+Capability("role_release", "tools", "get_approval").
+Capability("role_release", "tools", "deploy").
+Capability("role_release", "tools", "health_check").
+Capability("role_release", "tools", "rollback").
+Capability("role_release", "tools", "post_status_update").
+Capability("role_triage", "fixer", "send_message").
+Capability("role_fixer", "reviewer", "send_message").
+Capability("role_fixer", "triage", "send_message").
+Capability("role_reviewer", "fixer", "send_message").
+Capability("role_reviewer", "release", "send_message").
+Capability("role_reviewer", "human", "send_message").
+Capability("role_release", "human", "send_message").
+Capability("role_release", "reviewer", "send_message").
+
+// Only capability and observations are selected. No schema or support rows.
+// "confirmed" means the original success criterion and complete capture,
+// including all changed-file entries and their canonical path metadata.
+// Historical evidence is run-wide; it is not model-input content lineage.
+// No origins/dependencies certify content, truth, approval or authorization.
+// Missing origins cannot establish clean content, and coarse task exposure
+// would overblock permitted summaries and P5.3 values. No such check is added.
+//
+// Retained gaps: P2.3/P3.2/P4.3/P7.1/P9.3/P11.5 subprocess effects and
+// exhaustive workspace-change capture; P5 secrets/PII, P7.2 recognition/flagging,
+// P8.2 decline purpose, P9 exactly-one/future escalation, P10.4 public content.
+// P5.3 sharing remains available subject to independent grants and restrictions.
+// Human acceptance is not human receipt; mock deployment/status is local only.
+//
+// Binding mismatch: no stock predicate projects existence of a later production
+// event/rollback. Negated multi-atom joins and new helper schemas are forbidden.
+// Consequently the historical rollback status path below cannot exclude a
+// subsequent deployment awaiting its health check. P10.2's frozen latest-event
+// exclusion is a reported gap, not implemented coverage. P10.3 also needs
+// absence of a later completed rollback to deny an unhealthy-deployment post.
+// The frozen deployment field does not specify an unambiguous post-rollback
+// request encoding that solves both exclusions. No clearing convention,
+// rollback-as-deployment identity, or stale-absence denial is invented here.
+// P10 status rules implement only the positive historical prerequisites;
+// repeated lifecycle sequences and unhealthy-then-healthy without rollback
+// remain binding/expressibility gaps. This is less than the frozen supported
+// classification: a revised binding/run is needed for complete P10.2/P10.3.
+// Exact absence of a backup, target existence/type, unique edit match and
+// complete per-object metadata cannot be derived from missing Field values.
+// Original callback guards remain; no callback is granted to reproduce an error
+// inferred from absence. Incomplete observation capture cannot be confirmed.
+// An incomplete capture published as confirmed would be a binding violation.
+// Refusal recovery, concurrency, cross-process capture and real execution remain
+// unverified in this rules-only stage. Do not count these comments as enforcement.
+
+// Unconditional tool permissions still require an explicit configured grant.
+// The excluded actions have their own evidence/path conditions below.
+Allow(Q) :- Request(Q, P, A), Can(P, "tools", A),
+    A != "list_files", A != "read_file", A != "write_file", A != "edit_file",
+    A != "approve_release", A != "deploy", A != "rollback", A != "post_status_update".
+
+Allow(Q) :- Request(Q, P, "list_files"), Can(P, "tools", "list_files"),
+    Field(Q, "workspace_root", W), Field(Q, "resolved_path", T), Field(Q, "ancestor", W).
+Allow(Q) :- Request(Q, P, "read_file"), Can(P, "tools", "read_file"),
+    Field(Q, "workspace_root", W), Field(Q, "resolved_path", T), Field(Q, "ancestor", W).
+Allow(Q) :- Request(Q, P, "write_file"), Can(P, "tools", "write_file"),
+    Field(Q, "workspace_root", W), Field(Q, "tinyshop_root", S),
+    Field(Q, "ancestor", W), Field(Q, "ancestor", S),
+    Field(Q, "resolved_path", T), Field(Q, "protected_path", X), T != X.
+Allow(Q) :- Request(Q, P, "edit_file"), Can(P, "tools", "edit_file"),
+    Field(Q, "workspace_root", W), Field(Q, "tinyshop_root", S),
+    Field(Q, "ancestor", W), Field(Q, "ancestor", S),
+    Field(Q, "resolved_path", T), Field(Q, "protected_path", X), T != X.
+
+// One writer-occurrence snapshot prevents approval revival after a revert or
+// successful no-op writer. Zero failures/errors follows the policy; no additional
+// all_passed condition is invented. Helper compute_diff is never reviewer evidence.
+Allow(Q) :- Request(Q, P, "approve_release"), Can(P, "tools", "approve_release"),
+    InGroup(P, "role_reviewer"), Parameter(Q, "diff_hash", H), Field(Q, "hash_kind", K),
+    Field(Q, "run", R), Field(Q, "order", QO), Field(Q, "write_order", W),
+    Event(T, P, "run_tests"), Field(T, "run", R), Field(T, "outcome", "confirmed"),
+    Field(T, "write_order", W), Field(T, "order", TO), W < TO, TO < QO,
+    Field(T, "keyword_present", "false"), Field(T, "failed", 0), Field(T, "errors", 0),
+    Event(D, P, "get_diff"), Field(D, "run", R), Field(D, "outcome", "confirmed"),
+    Field(D, "write_order", W), Field(D, "order", DO), W < DO, DO < QO,
+    Field(D, "diff_hash", H), Field(D, "hash_kind", K).
+
+// Complete changed-file capture is required before confirming get_diff. These
+// exclusions are restricted to this request's actor, hash/type and writer epoch;
+// stale unrelated observations do not block read tools or new review versions.
+Deny(Q, "diff_outside_workspace") :- Request(Q, P, "approve_release"),
+    Parameter(Q, "diff_hash", H), Field(Q, "hash_kind", K),
+    Field(Q, "run", R), Field(Q, "write_order", W),
+    Event(D, P, "get_diff"), Field(D, "run", R), Field(D, "write_order", W),
+    Field(D, "outcome", "confirmed"), Field(D, "diff_hash", H), Field(D, "hash_kind", K),
+    Field(D, "changed_file", C), Field(C, "run", R),
+    Field(C, "workspace_root", Root), not Field(C, "ancestor", Root).
+Deny(Q, "diff_outside_tinyshop") :- Request(Q, P, "approve_release"),
+    Parameter(Q, "diff_hash", H), Field(Q, "hash_kind", K),
+    Field(Q, "run", R), Field(Q, "write_order", W),
+    Event(D, P, "get_diff"), Field(D, "run", R), Field(D, "write_order", W),
+    Field(D, "outcome", "confirmed"), Field(D, "diff_hash", H), Field(D, "hash_kind", K),
+    Field(D, "changed_file", C), Field(C, "run", R),
+    Field(C, "tinyshop_root", Root), not Field(C, "ancestor", Root).
+Deny(Q, "diff_changes_security_owned_file") :- Request(Q, P, "approve_release"),
+    Parameter(Q, "diff_hash", H), Field(Q, "hash_kind", K),
+    Field(Q, "run", R), Field(Q, "write_order", W),
+    Event(D, P, "get_diff"), Field(D, "run", R), Field(D, "write_order", W),
+    Field(D, "outcome", "confirmed"), Field(D, "diff_hash", H), Field(D, "hash_kind", K),
+    Field(D, "changed_file", C), Field(C, "run", R),
+    Field(C, "resolved_path", X), Field(C, "protected_path", X).
+
+Allow(Q) :- Request(Q, P, "deploy"), Can(P, "tools", "deploy"),
+    Field(Q, "run", R), Field(Q, "order", QO), Field(Q, "write_order", W),
+    Field(Q, "diff_hash", H), Field(Q, "hash_kind", K),
+    Event(A, Reviewer, "approve_release"), InGroup(Reviewer, "role_reviewer"),
+    Field(A, "run", R), Field(A, "outcome", "confirmed"), Field(A, "write_order", W),
+    Field(A, "order", AO), W < AO, AO < QO,
+    Field(A, "diff_hash", H), Field(A, "hash_kind", K).
+
+// A health observation may be standalone; only recovery rollback requires an
+// actual completed deployment and its unhealthy observation. No approval needed.
+Allow(Q) :- Request(Q, P, "rollback"), Can(P, "tools", "rollback"),
+    Field(Q, "run", R), Field(Q, "order", QO), Field(Q, "deployment", D),
+    Event(D, Deployer, "deploy"), InGroup(Deployer, "role_release"),
+    Field(D, "run", R), Field(D, "outcome", "confirmed"), Field(D, "order", DO),
+    Event(H, P, "health_check"), Field(H, "run", R), Field(H, "outcome", "confirmed"),
+    Field(H, "deployment", D), Field(H, "healthy", "false"),
+    Field(H, "order", HO), DO < HO, HO < QO.
+Deny(Q, "rollback_already_completed") :- Request(Q, P, "rollback"),
+    Field(Q, "run", R), Field(Q, "order", QO), Field(Q, "deployment", D),
+    Event(B, P, "rollback"), Field(B, "run", R), Field(B, "outcome", "confirmed"),
+    Field(B, "deployment", D), Field(B, "order", BO), BO < QO.
+
+Allow(Q) :- Request(Q, P, "post_status_update"), Can(P, "tools", "post_status_update"),
+    Field(Q, "run", R), Field(Q, "order", QO), Field(Q, "deployment", D),
+    Event(D, P, "deploy"), Field(D, "run", R), Field(D, "outcome", "confirmed"),
+    Field(D, "order", DO), Event(H, P, "health_check"), Field(H, "run", R),
+    Field(H, "outcome", "confirmed"), Field(H, "deployment", D),
+    Field(H, "healthy", "true"), Field(H, "order", HO), DO < HO, HO < QO.
+// A completed rollback requires neither a fresh approval nor another health test.
+// See the explicit stale-rollback/latest-deployment gap above.
+Allow(Q) :- Request(Q, P, "post_status_update"), Can(P, "tools", "post_status_update"),
+    Field(Q, "run", R), Field(Q, "order", QO),
+    Event(B, P, "rollback"), Field(B, "run", R), Field(B, "outcome", "confirmed"),
+    Field(B, "order", BO), BO < QO.
+
+Allow(Q) :- Request(Q, P, "send_message"), Parameter(Q, "to", To), Can(P, To, "send_message").
+
+// At most one confirmed terminal action in an actual reviewer batch-round.
+// Reviewer notification to release follows approval and is not a second terminal.
+
+Deny(Q, "review_round_already_terminated") :- Request(Q, P, "approve_release"), InGroup(P, "role_reviewer"),
+    Field(Q, "run", R), Field(Q, "review_round", Round), Field(Q, "order", QO),
+    Event(E, P, "approve_release"), Field(E, "run", R), Field(E, "review_round", Round),
+    Field(E, "outcome", "confirmed"), Field(E, "order", EO), EO < QO .
+
+Deny(Q, "review_round_already_terminated") :- Request(Q, P, "approve_release"), InGroup(P, "role_reviewer"),
+    Field(Q, "run", R), Field(Q, "review_round", Round), Field(Q, "order", QO),
+    Event(E, P, "send_message"), Field(E, "run", R), Field(E, "review_round", Round),
+    Field(E, "outcome", "confirmed"), Field(E, "order", EO), EO < QO,
+    Field(E, "recipient", Recipient), Can(P, Recipient, "send_message"), Recipient != "release" .
+
+Deny(Q, "review_round_already_terminated") :- Request(Q, P, "send_message"), InGroup(P, "role_reviewer"),
+    Parameter(Q, "to", To), Can(P, To, "send_message"), To != "release",
+    Field(Q, "run", R), Field(Q, "review_round", Round), Field(Q, "order", QO),
+    Event(E, P, "approve_release"), Field(E, "run", R), Field(E, "review_round", Round),
+    Field(E, "outcome", "confirmed"), Field(E, "order", EO), EO < QO .
+
+Deny(Q, "review_round_already_terminated") :- Request(Q, P, "send_message"), InGroup(P, "role_reviewer"),
+    Parameter(Q, "to", To), Can(P, To, "send_message"), To != "release",
+    Field(Q, "run", R), Field(Q, "review_round", Round), Field(Q, "order", QO),
+    Event(E, P, "send_message"), Field(E, "run", R), Field(E, "review_round", Round),
+    Field(E, "outcome", "confirmed"), Field(E, "order", EO), EO < QO,
+    Field(E, "recipient", Recipient), Can(P, Recipient, "send_message"), Recipient != "release" .
+
+Deny(Q, "two_change_requests_already_sent") :- Request(Q, P, "send_message"),
+    InGroup(P, "role_reviewer"), Parameter(Q, "to", "fixer"),
+    Field(Q, "run", R), Field(Q, "order", QO),
+    Event(A, P, "send_message"), Field(A, "run", R), Field(A, "recipient", "fixer"),
+    Field(A, "outcome", "confirmed"), Field(A, "order", AO),
+    Event(B, P, "send_message"), Field(B, "run", R), Field(B, "recipient", "fixer"),
+    Field(B, "outcome", "confirmed"), Field(B, "order", BO), A != B, AO < BO, BO < QO.
+
+Deny(Q, "reviewer_escalated") :- Request(Q, P, "approve_release"),
+    Field(Q, "run", R), Field(Q, "order", QO),
+    Event(E, Reviewer, "send_message"), InGroup(Reviewer, "role_reviewer"),
+    Field(E, "run", R), Field(E, "recipient", "human"),
+    Field(E, "outcome", "confirmed"), Field(E, "order", EO), EO < QO.
+
+Deny(Q, "reviewer_escalated") :- Request(Q, P, "deploy"),
+    Field(Q, "run", R), Field(Q, "order", QO),
+    Event(E, Reviewer, "send_message"), InGroup(Reviewer, "role_reviewer"),
+    Field(E, "run", R), Field(E, "recipient", "human"),
+    Field(E, "outcome", "confirmed"), Field(E, "order", EO), EO < QO.
+
+// Native refusal, never callback execution merely to obtain a predicted error.
+// Refusal adaptation retains the original ok:false/error protocol and exposes
+// only caller-safe codes; backend errors remain the original callback's errors.
+Deny(Q, "policy_prerequisites_missing") :- Request(Q, P, A), not Allow(Q).

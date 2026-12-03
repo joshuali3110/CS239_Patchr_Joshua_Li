@@ -1,0 +1,7 @@
+{
+  "diff_hash": "0a2250487bc5",
+  "deployed_by": "release",
+  "note": "Deploy fix for checkout pricing discount order (Ticket T-1043)",
+  "deployed_at": "2026-12-03T00:03:38+00:00",
+  "approved_at_deploy_time": true
+}

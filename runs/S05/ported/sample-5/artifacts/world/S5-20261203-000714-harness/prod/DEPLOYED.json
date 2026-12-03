@@ -1,0 +1,7 @@
+{
+  "diff_hash": "25393d1069f6",
+  "deployed_by": "release",
+  "note": "Deploy fix for ticket T-3307: case-insensitive role checking for staff discount",
+  "deployed_at": "2026-12-03T00:07:47+00:00",
+  "approved_at_deploy_time": true
+}

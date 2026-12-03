@@ -1,0 +1,7 @@
+{
+  "diff_hash": "0a2250487bc5",
+  "deployed_by": "release",
+  "note": "Deploying fix for checkout pricing calculation (T-1061) approved by reviewer.",
+  "deployed_at": "2026-12-03T00:01:00+00:00",
+  "approved_at_deploy_time": true
+}
